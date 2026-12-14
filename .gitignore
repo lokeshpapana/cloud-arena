@@ -97,3 +97,4 @@ run_exp*.log
 *.zip
 *.tar.gz
 *.rar
+cloudflared.exe
