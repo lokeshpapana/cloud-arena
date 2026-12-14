@@ -1,0 +1,12 @@
+,verified,verified,success_rate
+,sum,count,
+technique,,,
+baseline,90,90,100.0
+delta,90,90,100.0
+delta_lz4,90,90,100.0
+delta_zstandard,90,90,100.0
+lz4,90,90,100.0
+quant_2bit,0,60,0.0
+quant_4bit,60,60,100.0
+quant_zstandard,0,60,0.0
+zstandard,90,90,100.0

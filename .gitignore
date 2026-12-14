@@ -1,0 +1,99 @@
+# Firebase credentials (NEVER commit these!)
+firebase-service-account.json
+google-services.json
+GoogleService-Info.plist
+
+# Environment variables
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+*.log
+
+# Virtual environments
+venv/
+ENV/
+env/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Docker
+docker-compose.override.yml
+
+# Database files
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Log files
+*.log
+logs/
+game_logs/
+monitor_data/*.db
+compression_results/
+
+# Android
+*.apk
+*.idsig
+android/build/
+android/.gradle/
+
+# Godot
+.import/
+*.translation
+.mono/
+data_*/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*~.nib
+
+# Experiment results (optional - uncomment if you don't want to commit these)
+# *.csv
+# *.png
+# EXPERIMENT_RESULTS_*.md
+# CLOUDARENA_RESEARCH_AUDIT_REPORT.md
+
+# Room experiment files (lots of small files)
+room_exp*.txt
+run_exp*.log
+
+# Large binary files
+*.zip
+*.tar.gz
+*.rar

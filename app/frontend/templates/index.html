@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CloudArena — Local Device Communication & Research Platform</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Top Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="brand">
+                    <span class="brand-icon">⚡</span>
+                    <span class="brand-name">CLOUD<span class="brand-accent">ARENA</span></span>
+                    <span class="badge badge-research">RESEARCH LAB</span>
+                </div>
+            </div>
+
+            <div class="header-center">
+                <div class="network-badge" id="host-url-badge" title="Connect other devices to this URL">
+                    <span class="dot-indicator online"></span>
+                    <span class="host-text" id="header-access-url">Detecting server IP...</span>
+                    <button class="copy-btn" id="btn-copy-url" title="Copy URL">📋</button>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="device-pill" id="local-device-pill">
+                    <span class="icon" id="device-type-icon">📱</span>
+                    <span class="text" id="local-device-name">This Device</span>
+                </div>
+                <div class="system-stats-pill">
+                    <span id="header-cpu">CPU: --%</span> | <span id="header-ram">RAM: --%</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Navigation Bar -->
+        <nav class="main-nav">
+            <button class="nav-tab active" data-tab="tab-overview">
+                <span class="tab-icon">📊</span> <span class="tab-title">Overview</span>
+            </button>
+            <button class="nav-tab" data-tab="tab-devices">
+                <span class="tab-icon">📱</span> <span class="tab-title">Devices</span>
+                <span class="badge" id="nav-device-count">0</span>
+            </button>
+            <button class="nav-tab" data-tab="tab-arena">
+                <span class="tab-icon">🎮</span> <span class="tab-title">Multiplayer Arena</span>
+                <span class="badge" id="nav-arena-player-count">0</span>
+            </button>
+            <button class="nav-tab" data-tab="tab-transfers">
+                <span class="tab-icon">🔄</span> <span class="tab-title">File Transfer</span>
+            </button>
+            <button class="nav-tab" data-tab="tab-monitor">
+                <span class="tab-icon">📡</span> <span class="tab-title">Live Monitor</span>
+                <span class="dot-indicator-mini" id="ws-status-dot"></span>
+            </button>
+            <button class="nav-tab" data-tab="tab-laboratory">
+                <span class="tab-icon">🧪</span> <span class="tab-title">Compression Lab</span>
+            </button>
+            <button class="nav-tab" data-tab="tab-benchmarks">
+                <span class="tab-icon">📈</span> <span class="tab-title">Benchmarks</span>
+            </button>
+            <button class="nav-tab" data-tab="tab-network">
+                <span class="tab-icon">🌐</span> <span class="tab-title">Network & Simulation</span>
+            </button>
+            <button class="nav-tab" data-tab="tab-docker">
+                <span class="tab-icon">🐳</span> <span class="tab-title">Docker & Tunnel</span>
+            </button>
+            <button class="nav-tab" data-tab="tab-settings">
+                <span class="tab-icon">⚙️</span> <span class="tab-title">Settings</span>
+            </button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+
+            <!-- 1. OVERVIEW TAB -->
+            <section id="tab-overview" class="tab-pane active">
+                <div class="grid-overview-metrics">
+                    <div class="metric-card">
+                        <div class="metric-title">Active App Devices</div>
+                        <div class="metric-value" id="overview-active-devices">0</div>
+                        <div class="metric-sub" id="overview-devices-sub">WebSocket heartbeats active</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-title">Total Uploads</div>
+                        <div class="metric-value" id="overview-uploads-count">0</div>
+                        <div class="metric-sub" id="overview-uploads-size">0.0 MB transferred</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-title">Total Downloads</div>
+                        <div class="metric-value" id="overview-downloads-count">0</div>
+                        <div class="metric-sub" id="overview-downloads-size">0.0 MB transferred</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-title">Best Optimization</div>
+                        <div class="metric-value accent-green" id="overview-best-tech">--</div>
+                        <div class="metric-sub" id="overview-best-ratio">No benchmark yet</div>
+                    </div>
+                </div>
+
+                <!-- Android Hotspot Instructions Banner -->
+                <div class="instruction-banner">
+                    <div class="banner-icon">💡</div>
+                    <div class="banner-body">
+                        <h4>Android Hotspot & Connection Guide</h4>
+                        <p id="instruction-text">
+                            1. Turn on your Fedora PC Wi-Fi Hotspot (or connect both devices to the same local Wi-Fi router).<br>
+                            2. On your Android phone, open Chrome or Firefox and navigate to <strong id="instruction-url">http://127.0.0.1:8080</strong>.<br>
+                            3. The phone will immediately register as an active client and gain bidirectional file transfer & benchmark capabilities.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="dashboard-split">
+                    <div class="card flex-1">
+                        <div class="card-header">
+                            <h3>Active Application Devices</h3>
+                            <button class="btn btn-sm btn-outline" onclick="CloudApp.loadDevices()">Refresh</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="data-table" id="table-overview-devices">
+                                    <thead>
+                                        <tr>
+                                            <th>Device Name</th>
+                                            <th>Type</th>
+                                            <th>IP Address</th>
+                                            <th>Status</th>
+                                            <th>Last Seen</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="overview-devices-tbody">
+                                        <tr><td colspan="5" class="empty-state">No application devices registered yet. Open this page on your phone!</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card flex-1">
+                        <div class="card-header">
+                            <h3>Recent Transfer Events</h3>
+                            <span class="live-tag">LIVE FEED</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="event-feed-list" id="overview-events-feed">
+                                <div class="feed-item">Monitoring engine initialized. Awaiting events...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. CONNECTED DEVICES TAB -->
+            <section id="tab-devices" class="tab-pane">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <div>
+                            <h3>Active Application Clients</h3>
+                            <p class="section-desc">Devices connected to CloudArena via REST API and maintaining active WebSocket heartbeats.</p>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="CloudApp.loadDevices()">Refresh List</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Device ID</th>
+                                        <th>IP Address</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                        <th>Connected Duration</th>
+                                        <th>Heartbeat</th>
+                                        <th>Data (Up / Down)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="app-devices-tbody">
+                                    <tr><td colspan="8" class="empty-state">No active application clients connected.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Supplementary Local Network Discovery (ARP / Neighbor Cache)</h3>
+                            <p class="section-desc">Physical devices discovered via OS-level ARP table on Fedora/Linux. Note: These are network neighbors, NOT authenticated application clients.</p>
+                        </div>
+                        <button class="btn btn-outline btn-sm" onclick="CloudApp.loadNetworkNeighbors()">Scan Network</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>IP Address</th>
+                                        <th>MAC Address</th>
+                                        <th>Network Interface</th>
+                                        <th>ARP State</th>
+                                        <th>Category</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="network-neighbors-tbody">
+                                    <tr><td colspan="5" class="empty-state">Scanning ARP table...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. FILE TRANSFER TAB -->
+            <section id="tab-transfers" class="tab-pane">
+                <!-- Section A: Connection Status & Local Network Info -->
+                <div class="card mb-3" id="transfer-conn-card">
+                    <div class="card-header">
+                        <h3>A. Connection & Local Network Configuration</h3>
+                        <span class="badge badge-success" id="transfer-conn-status">Server Online</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="settings-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                            <div class="setting-item">
+                                <label>Server Status</label>
+                                <div class="setting-val"><span class="dot-indicator online" style="display:inline-block; margin-right:4px;"></span>Online (0.0.0.0)</div>
+                            </div>
+                            <div class="setting-item">
+                                <label>Server LAN IP & Port</label>
+                                <div class="setting-val" id="transfer-server-ipport">Loading IP...</div>
+                            </div>
+                            <div class="setting-item">
+                                <label>Android Accessible URL</label>
+                                <div class="setting-val"><code id="transfer-access-url">http://...</code></div>
+                            </div>
+                            <div class="setting-item">
+                                <label>Active Interface</label>
+                                <div class="setting-val" id="transfer-active-iface">Auto-detected</div>
+                            </div>
+                            <div class="setting-item">
+                                <label>Current Device</label>
+                                <div class="setting-val" id="transfer-current-device">This Device</div>
+                            </div>
+                            <div class="setting-item">
+                                <label>Device Connection</label>
+                                <div class="setting-val"><span class="badge badge-info" id="transfer-device-status">Registered</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="transfer-grid">
+                    <!-- Section B: Mobile to PC Upload -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>B. File Upload (Mobile → Fedora PC)</h3>
+                            <span class="badge badge-info">Target: ~/CloudArena/data/uploads/</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="drop-zone" id="upload-dropzone">
+                                <span class="drop-icon">📤</span>
+                                <p>Select file using Android file picker or drag & drop</p>
+                                <input type="file" id="file-upload-input" style="display:none;">
+                                <button class="btn btn-primary" onclick="document.getElementById('file-upload-input').click()">Browse Device File</button>
+                            </div>
+
+                            <!-- Selected File Details -->
+                            <div id="selected-file-details" class="callout callout-info mt-2 hidden">
+                                <div><strong>Selected:</strong> <span id="sel-file-name">--</span></div>
+                                <div><strong>Type/Ext:</strong> <span id="sel-file-ext">--</span> | <strong>Size:</strong> <span id="sel-file-size">--</span></div>
+                                <button class="btn btn-primary btn-sm mt-2" id="btn-start-upload">Upload to PC</button>
+                            </div>
+
+                            <div id="upload-progress-container" class="progress-box hidden">
+                                <div class="progress-info">
+                                    <span id="upload-file-label">Uploading...</span>
+                                    <span id="upload-pct-label">0%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill" id="upload-progress-bar"></div>
+                                </div>
+                                <div class="progress-meta">
+                                    <span id="upload-speed-label">0 MB/s (0 Mbps)</span>
+                                    <span id="upload-elapsed-label">Elapsed: 0s</span>
+                                    <button class="btn btn-danger btn-xs" id="btn-cancel-upload">Cancel</button>
+                                </div>
+                            </div>
+
+                            <div id="upload-result-box" class="result-box hidden"></div>
+                        </div>
+                    </div>
+
+                    <!-- Section C: PC to Mobile Download -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>C. File Download (Fedora PC → Mobile)</h3>
+                            <button class="btn btn-outline btn-sm" onclick="CloudApp.loadFiles()">Refresh Files</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="publish-section mb-3">
+                                <label class="label-muted">Publish PC file to shared repository (~/CloudArena/data/shared/):</label>
+                                <div class="input-group">
+                                    <input type="file" id="publish-file-input" style="display:none;">
+                                    <button class="btn btn-outline btn-sm" onclick="document.getElementById('publish-file-input').click()">Publish File</button>
+                                    <span id="publish-status-text" class="text-muted ml-2"></span>
+                                </div>
+                            </div>
+
+                            <!-- Download Progress Box -->
+                            <div id="download-progress-container" class="progress-box mb-3 hidden">
+                                <div class="progress-info">
+                                    <span id="download-file-label">Downloading...</span>
+                                    <span id="download-pct-label">0%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill" id="download-progress-bar"></div>
+                                </div>
+                                <div class="progress-meta">
+                                    <span id="download-speed-label">0 MB/s</span>
+                                    <span id="download-elapsed-label">Elapsed: 0s</span>
+                                    <span id="download-integrity-label">Integrity: Verifying...</span>
+                                </div>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>File Name</th>
+                                            <th>Size</th>
+                                            <th>SHA-256 Hash</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="files-list-tbody">
+                                        <tr><td colspan="4" class="empty-state">No files published yet.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section D: Transfer History -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h3>D. Transfer History & Integrity Log</h3>
+                        <button class="btn btn-outline btn-sm" onclick="CloudApp.loadTransferHistory()">Refresh History</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="data-table" id="transfer-history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Timestamp</th>
+                                        <th>Direction</th>
+                                        <th>File Name</th>
+                                        <th>Size</th>
+                                        <th>Duration</th>
+                                        <th>Throughput (MB/s)</th>
+                                        <th>Throughput (Mbps)</th>
+                                        <th>Status</th>
+                                        <th>SHA-256 Integrity</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transfer-history-tbody">
+                                    <tr><td colspan="9" class="empty-state">No transfer history recorded yet.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section E: Baseline Benchmark Suite (RAW TRANSFER ONLY) -->
+                <div class="card mt-4" id="section-baseline-benchmark">
+                    <div class="card-header">
+                        <div>
+                            <h3>E. Raw Baseline Benchmark Suite (T1..T8)</h3>
+                            <p class="section-desc">RAW UNCOMPRESSED TRANSFERS ONLY. No compression, no delta encoding, no quantization. Measures genuine network throughput across 1 warm-up + 5 measured runs per size.</p>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-primary btn-sm" onclick="CloudApp.startFullBaselineSuite()">Run Full Suite (T1..T8)</button>
+                            <button class="btn btn-outline btn-sm" onclick="CloudApp.exportBaseline('csv')">Export CSV</button>
+                            <button class="btn btn-outline btn-sm" onclick="CloudApp.exportBaseline('json')">Export JSON</button>
+                            <button class="btn btn-outline btn-sm" onclick="CloudApp.loadBaselineResults()">Refresh</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <!-- Baseline Progress Banner -->
+                        <div id="baseline-progress-box" class="progress-box mb-3 hidden">
+                            <div class="progress-info">
+                                <span id="baseline-status-label" class="font-bold">Benchmarking...</span>
+                                <span id="baseline-pct-label">0%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" id="baseline-progress-bar"></div>
+                            </div>
+                            <div class="progress-meta">
+                                <span id="baseline-speed-label">0 MB/s</span>
+                                <span id="baseline-stage-label">Preparing runs...</span>
+                            </div>
+                        </div>
+
+                        <!-- Target Sizes & Summary Statistics Table -->
+                        <h4 class="mb-2">Summary Statistics (Mean Throughput & Duration)</h4>
+                        <div class="table-responsive mb-4">
+                            <table class="data-table" id="baseline-summary-table">
+                                <thead>
+                                    <tr>
+                                        <th>Target</th>
+                                        <th>Target Size</th>
+                                        <th>Direction</th>
+                                        <th>Measured Runs</th>
+                                        <th>Mean (ms)</th>
+                                        <th>Median (ms)</th>
+                                        <th>Min (ms)</th>
+                                        <th>Max (ms)</th>
+                                        <th>Mean MB/s</th>
+                                        <th>Mean Mbps</th>
+                                        <th>Integrity Rate</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="baseline-summary-tbody">
+                                    <tr><td colspan="13" class="empty-state">Loading baseline targets...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Individual Measured Runs Log -->
+                        <h4 class="mb-2">Individual Measured Runs Log</h4>
+                        <div class="table-responsive">
+                            <table class="data-table" id="baseline-runs-table">
+                                <thead>
+                                    <tr>
+                                        <th>Run ID</th>
+                                        <th>Timestamp</th>
+                                        <th>Target</th>
+                                        <th>Direction</th>
+                                        <th>Bytes</th>
+                                        <th>Wire Time (ms)</th>
+                                        <th>End-to-End (ms)</th>
+                                        <th>Throughput (MB/s)</th>
+                                        <th>Throughput (Mbps)</th>
+                                        <th>SHA-256 Check</th>
+                                        <th>Config</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="baseline-runs-tbody">
+                                    <tr><td colspan="12" class="empty-state">No baseline runs recorded yet. Click 'Run Full Suite' or test an individual target above.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. LIVE COMMUNICATION MONITOR TAB -->
+            <section id="tab-monitor" class="tab-pane">
+                <div class="monitor-top-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Active Live Transfers</h3>
+                            <span class="badge badge-success" id="active-transfers-count">0 Active</span>
+                        </div>
+                        <div class="card-body">
+                            <div id="live-transfers-container">
+                                <div class="empty-state">No transfers currently in progress.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Live Traffic Meter</h3>
+                            <div class="ws-indicator-group">
+                                <span class="dot-indicator" id="ws-indicator-dot"></span>
+                                <span id="ws-indicator-text">Connecting WebSocket...</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="traffic-metrics-row">
+                                <div class="traffic-box">
+                                    <div class="traffic-label">Current Transfer Speed</div>
+                                    <div class="traffic-val" id="monitor-speed">0.0 Mbps</div>
+                                </div>
+                                <div class="traffic-box">
+                                    <div class="traffic-label">Total Session Ingress</div>
+                                    <div class="traffic-val" id="monitor-ingress">0.0 MB</div>
+                                </div>
+                                <div class="traffic-box">
+                                    <div class="traffic-label">Total Session Egress</div>
+                                    <div class="traffic-val" id="monitor-egress">0.0 MB</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h3>Real-time Event & Heartbeat Log</h3>
+                        <div>
+                            <button class="btn btn-outline btn-xs" onclick="CloudApp.clearLogs()">Clear Log</button>
+                            <label class="autoscroll-toggle">
+                                <input type="checkbox" id="chk-autoscroll" checked> Auto-scroll
+                            </label>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="terminal-log" id="monitor-terminal">
+                            <div class="log-line info">[System] WebSocket client initialized. Subscribed to /ws/monitor</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. COMPRESSION LABORATORY TAB -->
+            <section id="tab-laboratory" class="tab-pane">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <div>
+                            <h3>Compression & Optimization Experiment Suite</h3>
+                            <p class="section-desc">Run controlled comparisons of Delta, TurboQuant vector quantization, Zstandard, LZ4, ZIP, and hybrid pipelines under identical conditions.</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="lab-controls-grid">
+                            <div class="control-group">
+                                <label>Input Test Data:</label>
+                                <select id="lab-input-select" class="form-control">
+                                    <option value="vector_state_100k">Game State Numerical Vectors (100 KB - TurboQuant compatible)</option>
+                                    <option value="vector_state_1mb">Game State Numerical Vectors (1 MB - TurboQuant compatible)</option>
+                                    <option value="json_state_100k">Structured JSON Game Packets (100 KB)</option>
+                                    <option value="text_log_1mb">Text Log File (1 MB)</option>
+                                    <option value="binary_mesh_5mb">Binary Asset Mesh (5 MB)</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label>Network Profile Simulation:</label>
+                                <select id="lab-network-select" class="form-control">
+                                    <option value="unrestricted">Unrestricted (Direct Local Speed)</option>
+                                    <option value="high">High Speed (20 Mbps, 10ms latency)</option>
+                                    <option value="medium">Medium Speed (10 Mbps, 25ms latency)</option>
+                                    <option value="low">Low Speed (5 Mbps, 50ms latency, 1% loss)</option>
+                                    <option value="very_low">Very Low (1 Mbps, 120ms latency, 3% loss)</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label>Technique to Execute:</label>
+                                <select id="lab-technique-select" class="form-control">
+                                    <option value="all">Run Full Controlled Suite (All Techniques)</option>
+                                    <option value="baseline">Baseline (Uncompressed)</option>
+                                    <option value="delta">Delta Encoding</option>
+                                    <option value="turboquant_4bit">TurboQuant 4-Bit (Vector data only)</option>
+                                    <option value="turboquant_2bit">TurboQuant 2-Bit (Vector data only)</option>
+                                    <option value="zstandard">Zstandard (Level 3)</option>
+                                    <option value="lz4">LZ4</option>
+                                    <option value="zip">ZIP (Deflate)</option>
+                                    <option value="delta_zstandard">Delta + Zstandard</option>
+                                    <option value="delta_lz4">Delta + LZ4</option>
+                                    <option value="delta_zip">Delta + ZIP</option>
+                                    <option value="quant_zstandard">TurboQuant 2-Bit + Zstandard</option>
+                                    <option value="quant_lz4">TurboQuant 2-Bit + LZ4</option>
+                                    <option value="delta_quant_zstd">Delta + TurboQuant 2-Bit + Zstandard</option>
+                                    <option value="adaptive">Custom Adaptive Engine</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group align-end">
+                                <button class="btn btn-primary btn-block" id="btn-run-benchmark" onclick="CloudApp.startLabExperiment()">
+                                    🚀 Run Experiment
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Experiment Execution Status -->
+                        <div id="lab-progress-area" class="mt-4 hidden">
+                            <div class="d-flex justify-between align-center mb-1">
+                                <span id="lab-status-title" class="font-bold">Executing benchmark...</span>
+                                <span id="lab-status-pct">0%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" id="lab-progress-bar"></div>
+                            </div>
+                            <div id="lab-stage-detail" class="text-muted text-sm mt-1">Measuring decision overhead, encoding, transmission, and decoding...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Latest Experiment Breakdown -->
+                <div class="card" id="lab-latest-result-card">
+                    <div class="card-header">
+                        <h3>Latest Experiment Breakdown & Formula Decomposition</h3>
+                        <span class="badge badge-info" id="lab-result-badge">Formula: T_total = T_decision + T_delta + T_enc + T_trans + T_dec</span>
+                    </div>
+                    <div class="card-body">
+                        <div id="lab-latest-summary" class="table-responsive">
+                            <p class="text-muted">Select an input and run an experiment to inspect end-to-end timing breakdowns and verification results.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. BENCHMARK RESULTS TAB -->
+            <section id="tab-benchmarks" class="tab-pane">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <div>
+                            <h3>Persistent Benchmark Results</h3>
+                            <p class="section-desc">Controlled comparison results stored in SQLite. All runs share identical inputs and network conditions.</p>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-outline btn-sm" onclick="CloudApp.exportBenchmarks('csv')">Export CSV</button>
+                            <button class="btn btn-outline btn-sm" onclick="CloudApp.exportBenchmarks('json')">Export JSON</button>
+                            <button class="btn btn-danger btn-sm" onclick="CloudApp.clearBenchmarkHistory()">Clear History</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="data-table" id="table-benchmarks">
+                                <thead>
+                                    <tr>
+                                        <th>Run ID</th>
+                                        <th>Technique</th>
+                                        <th>Original</th>
+                                        <th>Encoded</th>
+                                        <th>Decision (ms)</th>
+                                        <th>Encoding (ms)</th>
+                                        <th>Transfer (ms)</th>
+                                        <th>Decoding (ms)</th>
+                                        <th>Total (ms)</th>
+                                        <th>Time Saved</th>
+                                        <th>Saving %</th>
+                                        <th>CPU</th>
+                                        <th>RAM</th>
+                                        <th>Error</th>
+                                        <th>Verified</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="benchmarks-tbody">
+                                    <tr><td colspan="15" class="empty-state">No benchmark experiments recorded yet.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Charts Section -->
+                <div class="dashboard-split">
+                    <div class="card flex-1">
+                        <div class="card-header">
+                            <h3>Total Transfer Time Comparison (ms)</h3>
+                        </div>
+                        <div class="card-body chart-container" id="chart-total-time-container">
+                            <div class="empty-state">Run an experiment suite to visualize time comparison.</div>
+                        </div>
+                    </div>
+                    <div class="card flex-1">
+                        <div class="card-header">
+                            <h3>Encoded Size vs Original (Bytes)</h3>
+                        </div>
+                        <div class="card-body chart-container" id="chart-size-container">
+                            <div class="empty-state">Run an experiment suite to visualize payload reduction.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. NETWORK & SIMULATION TAB -->
+            <section id="tab-network" class="tab-pane">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h3>Network Profiles & Bandwidth Simulation</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted mb-3">Configure bandwidth constraints, artificial latency, and simulated packet loss for laboratory experiments.</p>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Profile</th>
+                                        <th>Target Bandwidth</th>
+                                        <th>Latency Simulation</th>
+                                        <th>Packet Loss</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Unrestricted</strong></td>
+                                        <td>Hardware Maximum</td>
+                                        <td>0 ms</td>
+                                        <td>0%</td>
+                                        <td>Actual available physical Wi-Fi / Hotspot speed</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>High</strong></td>
+                                        <td>20 Mbps</td>
+                                        <td>10 ms</td>
+                                        <td>0%</td>
+                                        <td>High-speed Wi-Fi hotspot</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Medium</strong></td>
+                                        <td>10 Mbps</td>
+                                        <td>25 ms</td>
+                                        <td>0%</td>
+                                        <td>Standard office / home Wi-Fi</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Low</strong></td>
+                                        <td>5 Mbps</td>
+                                        <td>50 ms</td>
+                                        <td>1%</td>
+                                        <td>Congested Wi-Fi or 3G</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Very Low</strong></td>
+                                        <td>1 Mbps</td>
+                                        <td>120 ms</td>
+                                        <td>3%</td>
+                                        <td>Edge/Rural wireless connection</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="callout callout-info mt-4">
+                            <h4>Linux Traffic Control (tc) Instruction for Fedora:</h4>
+                            <p class="text-sm">For kernel-level hardware throttling on Fedora Linux, run the following command in terminal:</p>
+                            <code class="code-block">sudo tc qdisc add dev wlan0 root tbf rate 5mbit burst 32kbit latency 50ms</code>
+                            <p class="text-sm mt-2">To clear hardware throttling:</p>
+                            <code class="code-block">sudo tc qdisc del dev wlan0 root</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Network Interfaces Detected on Host</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="data-table" id="table-system-interfaces">
+                                <thead>
+                                    <tr>
+                                        <th>Interface</th>
+                                        <th>Status</th>
+                                        <th>IPv4 Address</th>
+                                        <th>Netmask</th>
+                                        <th>MAC Address</th>
+                                        <th>Traffic Sent</th>
+                                        <th>Traffic Recv</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="system-interfaces-tbody">
+                                    <tr><td colspan="7" class="empty-state">Loading interfaces...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. SETTINGS TAB -->
+            <section id="tab-settings" class="tab-pane">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Server Settings & System Information</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <label>Host Operating System</label>
+                                <div class="setting-val" id="settings-os">--</div>
+                            </div>
+                            <div class="setting-item">
+                                <label>Python Version</label>
+                                <div class="setting-val" id="settings-python">--</div>
+                            </div>
+                            <div class="setting-item">
+                                <label>Local IP Address</label>
+                                <div class="setting-val" id="settings-local-ip">--</div>
+                            </div>
+                            <div class="setting-item">
+                                <label>Server Port</label>
+                                <div class="setting-val" id="settings-port">8080</div>
+                            </div>
+                            <div class="setting-item">
+                                <label>Uploads Directory</label>
+                                <div class="setting-val">~/CloudArena/data/uploads/</div>
+                            </div>
+                            <div class="setting-item">
+                                <label>Shared Directory</label>
+                                <div class="setting-val">~/CloudArena/data/shared/</div>
+                            </div>
+                            <div class="setting-item">
+                                <label>Database Path</label>
+                                <div class="setting-val">~/CloudArena/data/cloudarena.db</div>
+                            </div>
+                            <div class="setting-item">
+                                <label>Adaptive Safety Margin</label>
+                                <div class="setting-val">15% (Threshold for selecting compression)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. MULTIPLAYER ARENA TAB -->
+            <section id="tab-arena" class="tab-pane">
+                <!-- APK Download Alert Banner -->
+                <div class="card" style="border: 1px solid #00FFCC; background: rgba(0, 255, 204, 0.05); margin-bottom: 1.5rem;">
+                    <div class="card-body" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <h3 style="color: #00FFCC; margin: 0 0 0.25rem 0;">📱 Native Android APK Available</h3>
+                            <p style="margin: 0; color: #88A0C0; font-size: 0.9rem;">
+                                Install the standalone native CloudArena Android APK (25 KB) on any physical phone to join this live multiplayer room.
+                            </p>
+                        </div>
+                        <a href="/static/apk/CloudArena-v1.0.0-debug.apk" download="CloudArena-v1.0.0-debug.apk" class="btn btn-primary" style="background: #00FFCC; color: #080D1A; font-weight: bold; text-decoration: none; padding: 0.6rem 1.2rem; border-radius: 6px; display: inline-flex; align-items: center; gap: 0.5rem;">
+                            <span>📥</span> Download Android APK
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid-2col" style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                    <!-- Arena Canvas Column -->
+                    <div class="card">
+                        <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3>🎮 Authoritative 2D Battle Arena</h3>
+                            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                <span class="badge" id="arena-status-pill" style="background: #FF5555; color: #FFF;">Offline</span>
+                                <span style="font-size: 0.85rem; color: #88A0C0;" id="arena-ping-display">Ping: -- ms</span>
+                            </div>
+                        </div>
+                        <div class="card-body" style="padding: 1rem; text-align: center;">
+                            <canvas id="arena-canvas" width="800" height="600" style="width: 100%; max-width: 800px; height: auto; background: #080D1A; border: 2px solid #00FFCC; border-radius: 8px; box-shadow: 0 0 20px rgba(0,255,204,0.15);"></canvas>
+                            <div style="margin-top: 0.75rem; color: #88A0C0; font-size: 0.85rem; display: flex; justify-content: space-between;">
+                                <span>Controls: <strong>WASD</strong> or <strong>Arrow Keys</strong> to move your tank</span>
+                                <span>Tick Rate: <strong>20 Hz</strong> (Server-Authoritative)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Room & Player Controls Column -->
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <!-- Room Join / Create Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Multiplayer Room Controls</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group" style="margin-bottom: 0.75rem;">
+                                    <label>Room ID</label>
+                                    <input type="text" id="arena-input-room" class="form-control" value="ARENA1" style="text-transform: uppercase; font-weight: bold; color: #00FFCC;">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 1rem;">
+                                    <label>Your Pilot Call-Sign</label>
+                                    <input type="text" id="arena-input-name" class="form-control" value="Web Pilot">
+                                </div>
+                                <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                    <button id="btn-arena-join" class="btn btn-primary" style="flex: 1;">Join Room</button>
+                                    <button id="btn-arena-create" class="btn btn-secondary">New Room</button>
+                                    <button id="btn-arena-leave" class="btn btn-danger" style="display: none;">Leave</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Load Testing / Simulated Clients Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Simulated Client Testing</h3>
+                            </div>
+                            <div class="card-body">
+                                <p style="font-size: 0.85rem; color: #88A0C0; margin-top: 0;">
+                                    Verify multi-client synchronization by spawning 8 autonomous bot clients into this room.
+                                </p>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <button id="btn-spawn-sim" class="btn btn-warning" style="flex: 1;">🚀 Spawn 8 Bots</button>
+                                    <button id="btn-stop-sim" class="btn btn-secondary">🛑 Clear Bots</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Share Invitation Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>🤝 Invite Friends (Human Verification)</h3>
+                            </div>
+                            <div class="card-body">
+                                <p style="font-size: 0.85rem; color: #88A0C0; margin-top: 0;">
+                                    Share this joining guide with friends so multiple physical phones connect to the exact same room:
+                                </p>
+                                <textarea id="arena-invite-text" readonly rows="4" class="form-control" style="font-family: monospace; font-size: 0.8rem; background: #0E1626; color: #00FFCC; resize: none; margin-bottom: 0.75rem;"></textarea>
+                                <button id="btn-copy-invite" class="btn btn-secondary" style="width: 100%;">📋 Copy Invitation</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Human Verification Player Roster -->
+                <div class="grid-2col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <!-- Human Devices Card -->
+                    <div class="card">
+                        <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3 style="color: #00FFCC;">📱 Connected Human Devices (<span id="human-players-count">0</span>)</h3>
+                            <span class="badge" style="background: #00FFCC; color: #080D1A;">Human Verification</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Role</th>
+                                            <th>Call-Sign</th>
+                                            <th>Client</th>
+                                            <th>RTT Latency</th>
+                                            <th>Position</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="table-human-players">
+                                        <tr><td colspan="6" style="text-align:center; color:#88A0C0;">No human players connected yet</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulated Bots Card -->
+                    <div class="card">
+                        <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3 style="color: #FFCC00;">🤖 Simulated Clients (<span id="sim-players-count">0</span>)</h3>
+                            <span class="badge" style="background: #FFCC00; color: #080D1A;">Load Test</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Bot ID</th>
+                                            <th>Name</th>
+                                            <th>Speed</th>
+                                            <th>Position</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="table-sim-players">
+                                        <tr><td colspan="5" style="text-align:center; color:#88A0C0;">No simulated clients running</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10. DOCKER & TUNNEL MANAGEMENT TAB -->
+            <section id="tab-docker" class="tab-pane">
+                <div class="card" style="margin-bottom: 1.5rem;">
+                    <div class="card-header">
+                        <h3>🐳 CloudArena Docker Architecture & Service Status</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Container Service</th>
+                                        <th>Image / Stack</th>
+                                        <th>Internal Port</th>
+                                        <th>Host Published Port</th>
+                                        <th>Health Status</th>
+                                        <th>Restart Policy</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>cloudarena-server</strong></td>
+                                        <td>FastAPI + WebSockets (Python 3.11-slim)</td>
+                                        <td><code>8080/tcp</code></td>
+                                        <td><code>0.0.0.0:8080</code></td>
+                                        <td><span class="badge badge-success">● Healthy (200 OK)</span></td>
+                                        <td><code>unless-stopped</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>test-runner</strong></td>
+                                        <td>Stage 9 Automated Suite (8 Clients)</td>
+                                        <td>--</td>
+                                        <td>--</td>
+                                        <td><span class="badge badge-info">On-Demand Profile</span></td>
+                                        <td><code>none (runs on test)</code></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <!-- Docker CLI Commands Reference -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>One-Command Docker Workflow</h3>
+                        </div>
+                        <div class="card-body">
+                            <p style="font-size: 0.9rem; color: #88A0C0;">Run these commands directly in PowerShell inside the CloudArena folder:</p>
+                            <pre style="background: #0E1626; padding: 1rem; border-radius: 6px; color: #00FFCC; font-size: 0.85rem; overflow-x: auto;">
+# 1. Start CloudArena Server in background:
+docker compose up -d --build
+
+# 2. Check service and health status:
+docker compose ps
+
+# 3. View live server logs:
+docker compose logs -f
+
+# 4. Run automated 8-client test suite:
+docker compose run --rm test-runner
+
+# 5. Stop all services:
+docker compose down</pre>
+                        </div>
+                    </div>
+
+                    <!-- Secure Internet Tunnel Setup -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>🌐 Secure Internet Tunnel (Cloudflare Tunnel)</h3>
+                        </div>
+                        <div class="card-body">
+                            <p style="font-size: 0.9rem; color: #88A0C0;">
+                                To connect physical Android devices over cellular data or external Wi-Fi, run the bundled zero-config tunnel:
+                            </p>
+                            <pre style="background: #0E1626; padding: 1rem; border-radius: 6px; color: #00FFCC; font-size: 0.85rem; overflow-x: auto;">
+# In PowerShell:
+.\cloudflared.exe tunnel --url http://localhost:8080</pre>
+                            <div style="background: rgba(0,255,204,0.05); border-left: 3px solid #00FFCC; padding: 0.75rem; margin-top: 0.75rem; font-size: 0.85rem; color: #CAD5E2;">
+                                <strong>Features:</strong> Free, no account needed, end-to-end HTTPS/WSS encryption, full WebSocket support for native APK and web clients.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Floating Toast / Notification -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="/static/js/charts.js"></script>
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/arena.js"></script>
+</body>
+</html>

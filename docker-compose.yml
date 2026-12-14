@@ -1,0 +1,98 @@
+version: '3.8'
+
+services:
+  # ═══════════════════════════════════════════════════════════
+  # Container 1: Godot Game Server
+  # ═══════════════════════════════════════════════════════════
+  game-server:
+    build:
+      context: ./project/thin_client/thin_client
+      dockerfile: Dockerfile.gameserver
+    container_name: cloudarena-gameserver
+    ports:
+      - "7777:7777"        # TCP game traffic
+      - "47777:47777/udp"  # UDP discovery
+    environment:
+      - FIREBASE_API_KEY=${FIREBASE_API_KEY}
+      - FIREBASE_PROJECT_ID=${FIREBASE_PROJECT_ID}
+      - COMPRESSION_MODE=${COMPRESSION_MODE:-delta_zstandard}
+      - MAX_PLAYERS=${MAX_PLAYERS:-8}
+    volumes:
+      - ./game_logs:/app/logs
+      - ./firebase-service-account.json:/app/firebase-service-account.json:ro
+    networks:
+      - cloudarena-net
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ═══════════════════════════════════════════════════════════
+  # Container 2: FastAPI Monitor + Metrics API
+  # ═══════════════════════════════════════════════════════════
+  monitor-api:
+    build:
+      context: ./project/thin_client/thin_client/monitor
+      dockerfile: Dockerfile.monitor
+    container_name: cloudarena-monitor
+    ports:
+      - "8901:8901"
+    environment:
+      - FIREBASE_API_KEY=${FIREBASE_API_KEY}
+      - FIREBASE_PROJECT_ID=${FIREBASE_PROJECT_ID}
+      - DATABASE_PATH=/app/data/cloud_arena_monitor.db
+    volumes:
+      - ./monitor_data:/app/data
+      - ./firebase-service-account.json:/app/firebase-service-account.json:ro
+    depends_on:
+      - game-server
+    networks:
+      - cloudarena-net
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ═══════════════════════════════════════════════════════════
+  # Container 3: CloudArena Compression API
+  # ═══════════════════════════════════════════════════════════
+  compression-api:
+    build:
+      context: ./app
+      dockerfile: Dockerfile.compression
+    container_name: cloudarena-compression
+    ports:
+      - "8080:8080"
+    environment:
+      - FIREBASE_API_KEY=${FIREBASE_API_KEY}
+      - FIREBASE_PROJECT_ID=${FIREBASE_PROJECT_ID}
+    volumes:
+      - ./compression_results:/app/results
+      - ./firebase-service-account.json:/app/firebase-service-account.json:ro
+    networks:
+      - cloudarena-net
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  cloudarena-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.25.0.0/16
+
+volumes:
+  game_logs:
+    driver: local
+  monitor_data:
+    driver: local
+  compression_results:
+    driver: local

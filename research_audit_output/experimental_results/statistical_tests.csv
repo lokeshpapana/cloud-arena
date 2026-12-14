@@ -1,0 +1,9 @@
+technique,t_statistic,p_value,cohens_d,significance,mean_time_savings_ms
+quant_zstandard,621.408,0.0,-160.447,***,156.23
+quant_2bit,806.047,0.0,-208.121,***,152.02
+quant_4bit,415.966,0.0,-107.402,***,141.82
+delta_zstandard,27.19,0.0,-7.02,***,133.73
+delta_lz4,18.26,0.0,-4.715,***,121.8
+zstandard,14.525,0.0,-3.75,***,9.99
+delta,-4.09,0.000135,1.056,***,-0.46
+lz4,-1.406,0.16503,0.363,ns,-0.95
