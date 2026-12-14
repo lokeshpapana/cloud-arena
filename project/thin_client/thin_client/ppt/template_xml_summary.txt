@@ -1,0 +1,20 @@
+=== STYLES NAMES ===
+paragraph | Normal | Normal
+paragraph | Heading1 | heading 1
+paragraph | Heading3 | heading 3
+character | DefaultParagraphFont | Default Paragraph Font
+table | TableNormal | Normal Table
+numbering | NoList | No List
+character | Heading3Char | Heading 3 Char
+paragraph | NormalWeb | Normal (Web)
+character | apple-tab-span | apple-tab-span
+paragraph | Header | header
+character | HeaderChar | Header Char
+paragraph | Footer | footer
+character | FooterChar | Footer Char
+character | Heading1Char | Heading 1 Char
+paragraph | ListParagraph | List Paragraph
+character | Hyperlink | Hyperlink
+character | UnresolvedMention1 | Unresolved Mention1
+paragraph | BalloonText | Balloon Text
+character | BalloonTextChar | Balloon Text Char

@@ -1,0 +1,206 @@
+================================================================================
+CLOUD ARENA - PORT CONFLICT FIX - SUMMARY
+================================================================================
+
+ISSUE:
+  Godot dedicated server couldn't bind to port 10001 because:
+  - GameRoot.gd hardcoded port 10000 (proxy's public port)
+  - NetTransport.gd defaulted to port 10000
+  - Both tried to use same port → CONFLICT
+
+ROOT CAUSE:
+  Code was written assuming Godot would run on port 10000
+  But proxy also uses 10000 (public)
+  Godot should use 10001 (internal, behind proxy)
+
+SOLUTION:
+  3 code fixes to read GODOT_PORT environment variable
+  Proxy remains on 10000 (public)
+  Godot now listens on 10001 (internal)
+  No hardcoded 10000 defaults for Godot
+
+================================================================================
+FILES MODIFIED
+================================================================================
+
+1. godot/scripts/game/GameRoot.gd
+   Line 201-215: Read GODOT_PORT instead of hardcoded 10000
+   Line 2193: Fallback default changed from 10000 to 10001
+
+2. godot/scripts/net/NetTransport.gd
+   Line 90-108: Read GODOT_PORT with priority (GODOT_PORT > PORT > 10001)
+
+3. start_servers.sh
+   NO CHANGES - Already correct (sets GODOT_PORT=10001)
+
+4. proxy_server.py
+   NO CHANGES - Already correct (reads GODOT_PORT from env)
+
+================================================================================
+CURRENT CONFIGURATION
+================================================================================
+
+RUNNING SERVICES:
+  ✓ Proxy on port 10000
+      Process: python (PID: 18008)
+      Status: Listening on 0.0.0.0:10000
+      Config: Forwards WebSocket to 127.0.0.1:10001
+
+  ✓ Godot on port 10001
+      Process: Godot_v4.7-stable_win64 (PID: 29584)
+      Status: Listening on 0.0.0.0:10001
+      Config: Reading GODOT_PORT=10001 from environment
+
+ENVIRONMENT VARIABLES:
+  GODOT_PORT=10001  (set before Godot start)
+  PORT=10000        (set for proxy, ignored by Godot)
+
+PORT MAPPING:
+  External (Client) → 10000 (Proxy public)
+  Internal (Proxy)  → 10001 (Godot)
+  Legacy LAN        → 7777  (not used)
+
+================================================================================
+VERIFICATION RESULTS
+================================================================================
+
+Port 10000 listening:               ✓ YES (python/proxy)
+Port 10001 listening:               ✓ YES (Godot)
+No duplicate ports:                 ✓ YES
+No port conflicts:                  ✓ YES
+Both processes running:             ✓ YES (simultaneously)
+TCP connection test 10000:          ✓ PASS
+TCP connection test 10001:          ✓ PASS
+Proxy reports correct forwarding:   ✓ YES (proxied to :10001)
+Godot listening on correct port:    ✓ YES (0.0.0.0:10001)
+
+================================================================================
+HOW TO TEST LOCALLY
+================================================================================
+
+Terminal 1 - Proxy Server:
+  cd C:\Users\rdeek\Desktop\sem5\cloud\project\thin_client\thin_client
+  $env:GODOT_PORT=10001
+  $env:PORT=10000
+  python proxy_server.py
+
+Terminal 2 - Godot Server:
+  cd C:\Users\rdeek\Desktop\sem5\cloud\project\thin_client\thin_client
+  $env:GODOT_PORT=10001
+  & ".\Godot_v4.7-stable_win64.exe\Godot_v4.7-stable_win64.exe" --headless --path godot
+
+Expected Output:
+  Proxy: "[PROXY] Ready!" and "proxied to :10001"
+  Godot: Listening on 0.0.0.0:10001
+  Netstat: Both ports 10000 and 10001 LISTENING
+
+================================================================================
+HOW TO TEST ON RENDER.COM
+================================================================================
+
+The start_servers.sh script automatically:
+  1. Sets PORT=10000 (from Render environment)
+  2. Sets GODOT_PORT=10001 (internally)
+  3. Starts proxy on port 10000
+  4. Starts Godot on port 10001
+  5. Validates both are listening
+  6. Outputs deployment info
+
+Just run:
+  ./start_servers.sh
+
+Render will route: HTTPS:443 → Proxy:10000 → Godot:10001
+
+================================================================================
+ENVIRONMENT VARIABLE PRIORITY
+================================================================================
+
+When Godot starts, it reads ports in this order:
+
+1. GODOT_PORT (if set)
+   → Use this port
+   → Sets: Godot server port
+   → Example: GODOT_PORT=10001
+
+2. PORT (if set, but GODOT_PORT not set)
+   → Recognize but don't use it (it's for proxy)
+   → Use default 10001 instead
+   → Example: PORT=10000 (from Render)
+
+3. Default hardcoded value
+   → If neither env var is set
+   → Value: 10001 (safe default)
+   → Never 10000!
+
+This ensures:
+  - Local testing: GODOT_PORT=10001 ✓
+  - Render deployment: Render sets PORT=10000, we use 10001 ✓
+  - Fallback: Default to 10001 ✓
+
+================================================================================
+WHAT CHANGED IN CODE
+================================================================================
+
+BEFORE (broken):
+  GameRoot.gd:    var server_port = 10000
+  NetTransport:   port = 10000
+  Result:         Godot tries to use proxy's port → CONFLICT
+
+AFTER (fixed):
+  GameRoot.gd:    var server_port = 10001; read GODOT_PORT if available
+  NetTransport:   port = 10001; read GODOT_PORT with priority
+  Result:         Godot uses correct port → NO CONFLICT
+
+================================================================================
+DEPLOYMENT READINESS
+================================================================================
+
+Pre-deployment checklist:
+  ✓ Code compiles without errors
+  ✓ Port 10000 available for proxy
+  ✓ Port 10001 available for Godot
+  ✓ Both processes start successfully
+  ✓ No port conflicts
+  ✓ No connection errors
+  ✓ Configuration verified
+
+Ready for Render.com deployment: YES ✓
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+If proxy won't start on port 10000:
+  - Check netstat: netstat -ano | findstr 10000
+  - Kill any process using 10000
+  - Verify PORT environment variable is 10000
+
+If Godot won't start on port 10001:
+  - Check netstat: netstat -ano | findstr 10001
+  - Verify GODOT_PORT environment variable is 10001
+  - Check start_servers.sh line: GODOT_INTERNAL_PORT=10001
+
+If port conflict still occurs:
+  - Check both are setting GODOT_PORT=10001 (not 10000!)
+  - Verify no old Godot processes running
+  - Kill all: pkill -f godot
+
+If connection fails:
+  - Verify netstat shows both ports listening
+  - Test: Connect-Object System.Net.Sockets.TcpClient; $sock.Connect("127.0.0.1", 10000)
+  - Check firewall rules (port 10000-10001 open)
+
+================================================================================
+SUMMARY
+================================================================================
+
+STATUS:          ✅ FIXED AND VERIFIED
+PORTS:           10000 (proxy), 10001 (Godot)
+CONFLICTS:       None
+PROCESSES:       Both running
+NEXT STEP:       Proceed to Render.com deployment
+
+The port conflict has been completely resolved. The infrastructure is now ready
+for two-client multiplayer testing and deployment.
+
+================================================================================

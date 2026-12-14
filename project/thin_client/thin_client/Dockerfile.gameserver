@@ -1,0 +1,65 @@
+# Dockerfile for Godot Game Server
+# Multi-stage build for minimal final image
+
+FROM ubuntu:22.04 AS builder
+
+# Install Godot headless + export templates
+ENV GODOT_VERSION=4.7
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y \
+    wget \
+    unzip \
+    && rm -rf /var/lib/apt/lists/*
+
+# Download Godot headless server
+RUN wget https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip \
+    && unzip Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip \
+    && mv Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot \
+    && chmod +x /usr/local/bin/godot
+
+# Export the game server
+WORKDIR /build
+COPY godot/ /build/godot/
+COPY scripts/ /build/scripts/
+
+RUN godot --headless --export-release "Linux/X11" /build/server.x86_64
+
+# ═══════════════════════════════════════════════════════════
+# Final runtime image
+# ═══════════════════════════════════════════════════════════
+FROM ubuntu:22.04
+
+# Install runtime dependencies
+RUN apt-get update && apt-get install -y \
+    libssl3 \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create app directory
+WORKDIR /app
+
+# Copy built server from builder stage
+COPY --from=builder /build/server.x86_64 /app/
+COPY --from=builder /build/godot/ /app/godot/
+
+# Copy Firebase config
+COPY firebase-service-account.json /app/
+
+# Expose ports
+EXPOSE 7777/tcp
+EXPOSE 47777/udp
+
+# Environment variables
+ENV GODOT_SERVER=1
+ENV FIREBASE_API_KEY=""
+ENV FIREBASE_PROJECT_ID=""
+ENV COMPRESSION_MODE="delta_zstandard"
+ENV MAX_PLAYERS=8
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD netstat -tuln | grep 7777 || exit 1
+
+# Run the server
+CMD ["./server.x86_64", "--headless", "--main-pack", "godot/project.godot"]

@@ -1,0 +1,8 @@
+{
+  "code": "123456",
+  "host_ip": "127.0.0.1",
+  "port": 10001,
+  "host_name": "TestHost",
+  "max_players": 8,
+  "current_players": 1
+}

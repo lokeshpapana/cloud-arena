@@ -1,0 +1,48 @@
+# Dockerfile for FastAPI Monitor + Metrics API
+
+FROM python:3.11-slim
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    sqlite3 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements
+COPY requirements.txt /app/
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Install Firebase Admin SDK
+RUN pip install --no-cache-dir firebase-admin
+
+# Copy application code
+COPY server.py /app/
+COPY static/ /app/static/
+COPY firebase_sync.py /app/
+
+# Copy Firebase service account
+COPY firebase-service-account.json /app/
+
+# Create data directory for SQLite
+RUN mkdir -p /app/data
+
+# Expose port
+EXPOSE 8901
+
+# Environment variables
+ENV DATABASE_PATH=/app/data/cloud_arena_monitor.db
+ENV FIREBASE_API_KEY=""
+ENV FIREBASE_PROJECT_ID=""
+ENV PYTHONUNBUFFERED=1
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:8901/health || exit 1
+
+# Run the server
+CMD ["python", "server.py", "--port", "8901", "--db", "/app/data/cloud_arena_monitor.db"]

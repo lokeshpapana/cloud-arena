@@ -1,0 +1,307 @@
+================================================================================
+POWERPOINT CONTENT ANALYSIS
+================================================================================
+
+
+================================================================================
+SLIDE 1
+================================================================================
+
+TITLE: Low Bandwidth Data Optimized Transferring Network System
+
+CONTENT:
+  • Which data compression and delta transfer scheme gets an update across the wire and decoded fastest?
+
+SPEAKER NOTES:
+  Quick framing: we're not asking which method makes the smallest file. We're asking which one gets the update across the wire and decoded fastest. That number, 838.86 ms, is what a plain full resend costs us. 1
+
+
+================================================================================
+SLIDE 2
+================================================================================
+
+TITLE: 4. Results: TurboQuant over Delta
+
+CONTENT:
+  • Small payload, huge compute bill
+  • The 4.20 MiB patch never changes, because quantization ignores how much of the state mutated. The random rotation and QJL steps cost about 6 seconds per update, which is roughly 8x the full resend we were trying to avoid.
+
+SPEAKER NOTES:
+  This one isn't a flaw in the paper. It's a mismatch of tool and job. It's designed for large high-dimensional tensors where memory is the constraint. For a game snapshot, compute time is the constraint. 10
+
+
+================================================================================
+SLIDE 3
+================================================================================
+
+TITLE: 4. Results: Total Time per Update
+
+CONTENT:
+  • Side by side, in milliseconds
+  • Off the chart
+  • TurboQuant sits at 6,332 to 6,772 ms, about 7 to 8 times the baseline, so it would flatten everything else.
+
+SPEAKER NOTES:
+  RIFD-DLT stays well under the baseline line the whole way. Delta-RLE creeps up toward it. TurboQuant is left off the chart on purpose. 11
+
+
+================================================================================
+SLIDE 4
+================================================================================
+
+TITLE: 5. Key Insights
+
+CONTENT:
+  • +581 ms
+  • Delta with rounding wins everywhere
+  • RIFD-DLT is fastest at every mutation level: 257.80 ms against 838.86 ms even at 60%.
+  • 8.90 MiB
+  • Run-length encoding needs repetition
+  • Heavy mutation destroys it, so the Delta-RLE patch balloons and only 50.06 ms are saved at 60%.
+  • 2.90 MiB
+  • Round first, then delta
+  • At 60% RIFD-DLT sends 2.90 MiB against 8.90 MiB, with 14.50 ms of compute against 42.20 ms.
+  • ~6 s
+  • Smallest patch is not the fastest update
+  • TurboQuant keeps 4.20 MiB at any mutation level but spends about 6 s on compute, roughly 8x the full resend.
+
+SPEAKER NOTES:
+  12
+
+
+================================================================================
+SLIDE 5
+================================================================================
+
+TITLE: 5. What We'd Ship
+
+CONTENT:
+  • 1
+  • Use RIFD-DLT
+  • Fastest at every mutation level, and still +581 ms at 60%.
+  • 2
+  • Keep Delta-RLE as a fallback
+  • Excellent under 15% mutation, but marginal past 40%.
+  • 3
+  • Skip TurboQuant here
+  • Compute alone is about 6 s. Better suited to memory-bound tensors.
+  • 13
+
+SPEAKER NOTES:
+  The takeaway in one line: the best compressor is the one that wins after you add the compute time back in. Happy to take questions. 13
+
+
+================================================================================
+SLIDE 6
+================================================================================
+
+TITLE: 6. Limitations
+
+CONTENT:
+  • What the results can and cannot support
+  • One patch size
+  • All results use a single 10 MiB state patch.
+  • One link speed
+  • Measured on a 100 Mbps connection only.
+  • Mutation range
+  • Share of state changed runs from 0% to 60%.
+  • TurboQuant sampled
+  • Tested at 0%, 15% and 60% mutation only.
+  • Built for another job
+  • TurboQuant targets large high-dimensional tensors where memory is the constraint.
+
+SPEAKER NOTES:
+  14
+
+
+================================================================================
+SLIDE 7
+================================================================================
+
+TITLE: References
+
+CONTENT:
+  • 1
+  • K. Zhang, Error-Bounded Delta-RLE, The National High School Journal of Science, Aug. 2025.
+  • 2
+  • M. Al Qerom, RIFD-DLT Hybrid, International Journal of Data and Stream Processing.
+  • 3
+  • A. Zandieh, M. Daliri, M. Hadian and V. Mirrokni, TurboQuant, ICLR 2026, arXiv:2504.19874.
+
+SPEAKER NOTES:
+  15
+
+
+================================================================================
+SLIDE 8
+================================================================================
+
+TITLE: 1. Aim, Objectives and Research Domain
+
+CONTENT:
+  • AIM
+  • Design and evaluate a low-bandwidth transfer system that uses data compression and delta transfer to deliver state updates faster than a full resend.
+  • O1
+  • Apply data compression
+  • Three techniques tested on one 10 MiB state patch
+  • O2
+  • Apply delta transfer
+  • Send only the share of state that changed, 0% to 60%
+  • O3
+  • Measure the whole trip
+  • Encode + transfer + decode on a 100 Mbps link
+  • O4
+  • Beat the full resend
+  • Baseline of 838.86 ms for the uncompressed patch
+  • RESEARCH DOMAIN
+  • Low-bandwidth networking
+  • Data compression
+  • Delta (differential) transfer
+  • Real-time state synchronization
+  • THE PROBLEM
+  • A full resend of the 10.00 MiB patch costs 838.86 ms on a 100 Mbps link, even when most of the state has not changed.
+
+SPEAKER NOTES:
+  2
+
+
+================================================================================
+SLIDE 9
+================================================================================
+
+TITLE: 1. Problem Definition
+
+CONTENT:
+  • Two forces that pull in opposite directions
+  • Full resend
+  • Sends the whole 10.00 MiB patch every update Fixed cost of 838.86 ms, zero compute Ignores how little of the state changed
+  • Compression and delta transfer
+  • Sends only what changed, in a smaller patch Adds encode time and decode time A small patch is no win if compute is large
+  • T = T_encode + T_transfer + T_decode
+  • goal: T < 838.86 ms
+  • Why file size alone is the wrong metric
+  • TurboQuant gives a 4.20 MiB patch, yet spends about 6 s on compute per update. Mutation level, the share of state changed, decides how much delta transfer can save. Patch size, compute and transfer must be reported together as total time.
+
+SPEAKER NOTES:
+  3
+
+
+================================================================================
+SLIDE 10
+================================================================================
+
+TITLE: 2. Literature Review: Compression and Delta Techniques
+
+CONTENT:
+
+SPEAKER NOTES:
+  4
+
+
+================================================================================
+SLIDE 11
+================================================================================
+
+TITLE: 2. Research Gap and Our Position
+
+CONTENT:
+  • 1
+  • What exists
+  • Two delta-style schemes built for scientific and image data, and a vector quantizer built for high-dimensional tensors.
+  • 2
+  • The gap
+  • We needed to know which one wins on a small live game state once encode and decode time are counted, not only patch size.
+  • 3
+  • Our contribution
+  • A like-for-like timing study of three techniques at 0% to 60% mutation, judged against the 838.86 ms full resend.
+
+SPEAKER NOTES:
+  5
+
+
+================================================================================
+SLIDE 12
+================================================================================
+
+TITLE: 3. Methodology: Transfer Pipeline
+
+CONTENT:
+  • Previous state
+  • last synced snapshot
+  • ›
+  • Delta transfer
+  • find what changed
+  • ›
+  • Data compression
+  • shrink the delta
+  • ›
+  • 100 Mbps link
+  • send the patch
+  • ›
+  • Decode and apply
+  • rebuild the state
+  • Every update is timed end to end: encode + transfer + decode. The full-resend baseline skips the first three stages and sends all 10.00 MiB.
+
+SPEAKER NOTES:
+  6
+
+
+================================================================================
+SLIDE 13
+================================================================================
+
+TITLE: 3. Methodology: Test Setup and Protocol
+
+CONTENT:
+  • FULL RESEND BASELINE
+  • T = encode + transfer + decode T_baseline = 838.86 ms win if T < 838.86 ms
+  • 10.00 MiB
+  • patch size, no compression
+  • 100 Mbps
+  • network link
+  • 838.86 ms
+  • total time, zero compute
+  • Mutation level is the share of the state that changed between updates, from 0% to 60%.
+  • 1
+  • Fix
+  • One 10.00 MiB state patch on a 100 Mbps link
+  • 2
+  • Mutate
+  • Change 0%, 5%, 15%, 30%, 40% and 60% of the state
+  • 3
+  • Time
+  • Record encode, transfer and decode time per update
+  • 4
+  • Compare
+  • Net saved against the 838.86 ms full resend
+
+SPEAKER NOTES:
+  7
+
+
+================================================================================
+SLIDE 14
+================================================================================
+
+TITLE: 4. Results: Error-Bounded Delta-RLE
+
+CONTENT:
+  • Fast, until it isn't
+  • Great while little changes. By 60% mutation the patch is 8.90 MiB and only 50 ms are saved.
+
+SPEAKER NOTES:
+  Pipeline here is delta, bucketed error, then run-length encoding. Run-length encoding needs repetition, and heavy mutation destroys the repetition. That's why the patch balloons toward 9 MiB. 8
+
+
+================================================================================
+SLIDE 15
+================================================================================
+
+TITLE: 4. Results: RIFD-DLT Hybrid
+
+CONTENT:
+  • Still saving 581 ms at 60%
+  • Rounding in value space keeps patches small, and the compute cost stays under 15 ms even at the worst case.
+
+SPEAKER NOTES:
+  Compare to the previous slide at 60%: 2.90 MiB versus 8.90 MiB, and 14.5 ms of compute versus 42.2. Rounding first means the delta step has far fewer distinct values to deal with. 9

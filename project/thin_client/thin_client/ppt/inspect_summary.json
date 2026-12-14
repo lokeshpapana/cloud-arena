@@ -1,0 +1,1021 @@
+[
+  {
+    "slide": 1,
+    "layout": "Blank",
+    "bg_fill": "SOLID (1)",
+    "shapes_count": 20,
+    "images": 0,
+    "tables": 0,
+    "charts": 0,
+    "notes": "",
+    "shapes": [
+      {
+        "name": "TextBox 1",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          0.6,
+          9.0,
+          0.4
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "END SEMESTER REVIEW"
+      },
+      {
+        "name": "TextBox 2",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          1.3,
+          9.0,
+          1.5
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "Cloud Arena"
+      },
+      {
+        "name": "TextBox 3",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          3.0,
+          9.0,
+          0.8
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "Low bandwidth data transfer optimization for multiplayer gaming: compressing 10 MiB game state files with Delta-RLE, RIFD-DLT and TurboQuant."
+      },
+      {
+        "name": "TextBox 4",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          4.3,
+          2.0,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "FACULTY"
+      },
+      {
+        "name": "TextBox 5",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          2.7,
+          4.3,
+          6.8,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "Dr. Ullas S"
+      },
+      {
+        "name": "TextBox 6",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          4.65,
+          2.0,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "SUBJECT"
+      },
+      {
+        "name": "TextBox 7",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          2.7,
+          4.65,
+          6.8,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "Cloud Computing"
+      },
+      {
+        "name": "TextBox 8",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          5.0,
+          2.0,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "SUBJECT CODE"
+      },
+      {
+        "name": "TextBox 9",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          2.7,
+          5.0,
+          6.8,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "22AIE###"
+      },
+      {
+        "name": "TextBox 10",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          5.55,
+          2.0,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "PRESENTED BY"
+      },
+      {
+        "name": "TextBox 11",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          5.9,
+          3.0,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "P.Lokesh "
+      },
+      {
+        "name": "TextBox 12",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          3.7,
+          5.9,
+          2.0,
+          0.31
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "BL.SC.U4AIE24033"
+      },
+      {
+        "name": "TextBox 13",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          6.2,
+          3.0,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "K.Ravi Kiran"
+      },
+      {
+        "name": "TextBox 14",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          3.7,
+          6.2,
+          2.0,
+          0.31
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "BL.SC.U4AIE24062"
+      },
+      {
+        "name": "TextBox 15",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          6.5,
+          3.0,
+          0.25
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "R. Deekshith"
+      },
+      {
+        "name": "TextBox 16",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          3.7,
+          6.5,
+          2.0,
+          0.25
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "BL.SC.U4AIE24059"
+      },
+      {
+        "name": "Rectangle 17",
+        "type": "AUTO_SHAPE (1)",
+        "pos": [
+          0.5,
+          6.9,
+          9.0,
+          0.01
+        ],
+        "fill": "SOLID (1):B4B4B4",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": ""
+      },
+      {
+        "name": "TextBox 18",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          7.05,
+          2.0,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "KEY TAKEAWAY"
+      },
+      {
+        "name": "TextBox 19",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          2.7,
+          7.05,
+          6.3,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "Three compression techniques tested against 838.86 ms baseline to optimize game state synchronization."
+      },
+      {
+        "name": "TextBox 20",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          9.2,
+          7.05,
+          0.3,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "01 / 18"
+      }
+    ]
+  },
+  {
+    "slide": 2,
+    "layout": "Blank",
+    "bg_fill": "SOLID (1)",
+    "shapes_count": 9,
+    "images": 0,
+    "tables": 0,
+    "charts": 0,
+    "notes": "",
+    "shapes": [
+      {
+        "name": "TextBox 1",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          0.5,
+          9.0,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "01 - AIM AND RESEARCH DOMAIN"
+      },
+      {
+        "name": "TextBox 2",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          0.95,
+          9.0,
+          0.96
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [
+          24.0
+        ],
+        "colors": [],
+        "text": "Reduce latency and bandwidth for multiplayer game state synchronization"
+      },
+      {
+        "name": "Rectangle 3",
+        "type": "AUTO_SHAPE (1)",
+        "pos": [
+          0.5,
+          2.1,
+          9.0,
+          0.01
+        ],
+        "fill": "SOLID (1):B4B4B4",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": ""
+      },
+      {
+        "name": "Rectangle 4",
+        "type": "AUTO_SHAPE (1)",
+        "pos": [
+          0.5,
+          6.9,
+          9.0,
+          0.01
+        ],
+        "fill": "SOLID (1):B4B4B4",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": ""
+      },
+      {
+        "name": "TextBox 5",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          7.05,
+          2.0,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "KEY TAKEAWAY"
+      },
+      {
+        "name": "TextBox 6",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          2.7,
+          7.05,
+          6.3,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "Cloud gaming requires efficient data transfer; this project optimizes 10 MiB game state updates at 100 Mbps."
+      },
+      {
+        "name": "TextBox 7",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          9.2,
+          7.05,
+          0.3,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "02 / 18"
+      },
+      {
+        "name": "TextBox 8",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          2.5,
+          4.0,
+          4.0
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "RESEARCH DOMAIN | Cloud gaming infrastructure | Data compression algorithms | Network optimization | Real-time multiplayer systems |  | AIM | Minimize transfer time for 10 MiB game state files while m"
+      },
+      {
+        "name": "TextBox 9",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          5.0,
+          2.5,
+          4.5,
+          4.0
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "PRIMARY OBJECTIVES |  | O1: Reduce transfer time below 838.86 ms baseline |  | O2: Minimize patch size from 10 MiB original |  | O3: Keep compute overhead manageable (<100 ms) |  | O4: Test at 60% mut"
+      }
+    ]
+  },
+  {
+    "slide": 3,
+    "layout": "Blank",
+    "bg_fill": "SOLID (1)",
+    "shapes_count": 9,
+    "images": 0,
+    "tables": 0,
+    "charts": 0,
+    "notes": "",
+    "shapes": [
+      {
+        "name": "TextBox 1",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          0.5,
+          9.0,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "02 - PROBLEM"
+      },
+      {
+        "name": "TextBox 2",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          0.95,
+          9.0,
+          1.0
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "Full file transfer wastes time and bandwidth"
+      },
+      {
+        "name": "Rectangle 3",
+        "type": "AUTO_SHAPE (1)",
+        "pos": [
+          0.5,
+          2.1,
+          9.0,
+          0.01
+        ],
+        "fill": "SOLID (1):B4B4B4",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": ""
+      },
+      {
+        "name": "Rectangle 4",
+        "type": "AUTO_SHAPE (1)",
+        "pos": [
+          0.5,
+          6.9,
+          9.0,
+          0.01
+        ],
+        "fill": "SOLID (1):B4B4B4",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": ""
+      },
+      {
+        "name": "TextBox 5",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          7.05,
+          2.0,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "KEY TAKEAWAY"
+      },
+      {
+        "name": "TextBox 6",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          2.7,
+          7.05,
+          6.3,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "Baseline full transfer at 100 Mbps takes 838.86 ms; compression could reduce both time and data."
+      },
+      {
+        "name": "TextBox 7",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          9.2,
+          7.05,
+          0.3,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "03 / 18"
+      },
+      {
+        "name": "TextBox 8",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          2.5,
+          4.0,
+          4.0
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "Cloud Arena synchronizes 10 MiB game state files between server and clients. | Baseline: full transfer at 100 Mbps = 838.86 ms per update. | Frequent updates cause cumulative bandwidth and latency cos"
+      },
+      {
+        "name": "TextBox 9",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          5.0,
+          2.5,
+          4.5,
+          4.0
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "WHY IT MATTERS | Lower latency improves player experience in real-time games. | Reduced bandwidth enables support for bandwidth-constrained networks. | Mutation rate of 60% represents substantial game"
+      }
+    ]
+  },
+  {
+    "slide": 4,
+    "layout": "Blank",
+    "bg_fill": "SOLID (1)",
+    "shapes_count": 8,
+    "images": 0,
+    "tables": 1,
+    "charts": 0,
+    "notes": "",
+    "shapes": [
+      {
+        "name": "TextBox 1",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          0.5,
+          9.0,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "03 - LITERATURE REVIEW"
+      },
+      {
+        "name": "TextBox 2",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          0.95,
+          9.0,
+          1.0
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "Data compression and delta encoding in distributed systems"
+      },
+      {
+        "name": "Rectangle 3",
+        "type": "AUTO_SHAPE (1)",
+        "pos": [
+          0.5,
+          2.1,
+          9.0,
+          0.01
+        ],
+        "fill": "SOLID (1):B4B4B4",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": ""
+      },
+      {
+        "name": "Rectangle 4",
+        "type": "AUTO_SHAPE (1)",
+        "pos": [
+          0.5,
+          6.9,
+          9.0,
+          0.01
+        ],
+        "fill": "SOLID (1):B4B4B4",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": ""
+      },
+      {
+        "name": "TextBox 5",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          7.05,
+          2.0,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "KEY TAKEAWAY"
+      },
+      {
+        "name": "TextBox 6",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          2.7,
+          7.05,
+          6.3,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "Six papers establish the foundation: lossless compression, delta encoding, and network optimization."
+      },
+      {
+        "name": "TextBox 7",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          9.2,
+          7.05,
+          0.3,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "04 / 18"
+      },
+      {
+        "name": "Table 8",
+        "type": "TABLE (19)",
+        "pos": [
+          0.5,
+          2.7,
+          9.0,
+          3.0
+        ],
+        "fill": "",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "TABLE(4x3): [['AUTHOR & YEAR', 'CONTRIBUTION', 'RELEVANCE TO PROJECT'], ['Ziv & Lempel (1977)', 'LZ77 lossless compression algorithm', 'Foundation for Delta-RLE run-length encoding'], ['Tridgell & Mackerras (1996)', 'Rsync: rolling hash delta algorithm', 'Basis for RIFD-DLT fixed-size chunking'], ['Ziv & Lempel"
+      }
+    ]
+  },
+  {
+    "slide": 5,
+    "layout": "Blank",
+    "bg_fill": "SOLID (1)",
+    "shapes_count": 8,
+    "images": 0,
+    "tables": 1,
+    "charts": 0,
+    "notes": "",
+    "shapes": [
+      {
+        "name": "TextBox 1",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          0.5,
+          9.0,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "03 - LITERATURE REVIEW (CONTINUED)"
+      },
+      {
+        "name": "TextBox 2",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          0.95,
+          9.0,
+          1.0
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "Network optimization and game state management"
+      },
+      {
+        "name": "Rectangle 3",
+        "type": "AUTO_SHAPE (1)",
+        "pos": [
+          0.5,
+          2.1,
+          9.0,
+          0.01
+        ],
+        "fill": "SOLID (1):B4B4B4",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": ""
+      },
+      {
+        "name": "Rectangle 4",
+        "type": "AUTO_SHAPE (1)",
+        "pos": [
+          0.5,
+          6.9,
+          9.0,
+          0.01
+        ],
+        "fill": "SOLID (1):B4B4B4",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": ""
+      },
+      {
+        "name": "TextBox 5",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          7.05,
+          2.0,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "KEY TAKEAWAY"
+      },
+      {
+        "name": "TextBox 6",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          2.7,
+          7.05,
+          6.3,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "Three additional papers cover network protocols, quantization, and real-time gaming requirements."
+      },
+      {
+        "name": "TextBox 7",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          9.2,
+          7.05,
+          0.3,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "05 / 18"
+      },
+      {
+        "name": "Table 8",
+        "type": "TABLE (19)",
+        "pos": [
+          0.5,
+          2.7,
+          9.0,
+          3.0
+        ],
+        "fill": "",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "TABLE(4x3): [['AUTHOR & YEAR', 'CONTRIBUTION', 'RELEVANCE TO PROJECT'], ['Welch (1984)', 'LZW compression algorithm', 'Dictionary-based approach comparison'], ['Lloyd (1982)', 'Vector quantization for data compression', 'Theoretical foundation for TurboQuant'], ['Bharambe et al. (2008)', 'Network optimization f"
+      }
+    ]
+  },
+  {
+    "slide": 6,
+    "layout": "Blank",
+    "bg_fill": "SOLID (1)",
+    "shapes_count": 9,
+    "images": 0,
+    "tables": 0,
+    "charts": 0,
+    "notes": "",
+    "shapes": [
+      {
+        "name": "TextBox 1",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          0.5,
+          9.0,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "04 - RESEARCH GAP"
+      },
+      {
+        "name": "TextBox 2",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          0.95,
+          9.0,
+          1.0
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "Existing work lacks comprehensive comparison for gaming workloads"
+      },
+      {
+        "name": "Rectangle 3",
+        "type": "AUTO_SHAPE (1)",
+        "pos": [
+          0.5,
+          2.1,
+          9.0,
+          0.01
+        ],
+        "fill": "SOLID (1):B4B4B4",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": ""
+      },
+      {
+        "name": "Rectangle 4",
+        "type": "AUTO_SHAPE (1)",
+        "pos": [
+          0.5,
+          6.9,
+          9.0,
+          0.01
+        ],
+        "fill": "SOLID (1):B4B4B4",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": ""
+      },
+      {
+        "name": "TextBox 5",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          7.05,
+          2.0,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "KEY TAKEAWAY"
+      },
+      {
+        "name": "TextBox 6",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          2.7,
+          7.05,
+          6.3,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "No prior study compares three distinct compression approaches at 60% mutation for multiplayer gaming."
+      },
+      {
+        "name": "TextBox 7",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          9.2,
+          7.05,
+          0.3,
+          0.3
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "06 / 18"
+      },
+      {
+        "name": "TextBox 8",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          0.5,
+          2.5,
+          4.0,
+          4.0
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "GAPS IN LITERATURE |  | Most studies focus on text or image compression, not binary game state data. |  | Delta encoding research typically assumes low mutation rates (<20%). |  | No comprehensive com"
+      },
+      {
+        "name": "TextBox 9",
+        "type": "TEXT_BOX (17)",
+        "pos": [
+          5.0,
+          2.5,
+          4.5,
+          4.0
+        ],
+        "fill": "BACKGROUND (5)",
+        "fonts": [],
+        "sizes": [],
+        "colors": [],
+        "text": "OUR CONTRIBUTION | First study to compare Delta-RLE, RIFD-DLT, and TurboQuant on 10 MiB game state files. |  | Test at 60% mutation rate representing substantial state changes. |  | Measure total late"
+      }
+    ]
+  }
+]

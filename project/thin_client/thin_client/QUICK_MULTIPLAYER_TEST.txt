@@ -1,0 +1,172 @@
+================================================================================
+CLOUD ARENA - TWO-CLIENT MULTIPLAYER RUNTIME TEST
+Quick Reference Card
+================================================================================
+
+SITUATION:
+  - Code verified: ALL MULTIPLAYER FEATURES IMPLEMENTED ✓
+  - Infrastructure tested: 10/10 TESTS PASS ✓
+  - Runtime test: READY TO RUN (requires manual GUI interaction)
+
+GOAL:
+  Verify two real Godot game clients can connect, play together, and sync state
+
+CONSTRAINTS:
+  - Godot on Windows requires display/GUI (cannot run truly headless)
+  - Solution: Run with GUI (this is a valid, real test)
+
+TIME REQUIRED:
+  - Setup: 5 minutes
+  - Testing: 10 minutes
+  - Total: 15 minutes
+
+================================================================================
+OPTION A: AUTOMATED INTERACTIVE TEST (EASIEST)
+================================================================================
+
+Run this ONE command:
+
+  cd C:\Users\rdeek\Desktop\sem5\cloud\project\thin_client\thin_client
+  .\RUN_MULTIPLAYER_TEST.ps1
+
+This script will:
+  1. Open Terminal #1 (Proxy)
+  2. Open Terminal #2 (Godot Server)
+  3. Open Terminal #3 (Godot Client #1)
+  4. Open Terminal #4 (Godot Client #2)
+  5. Guide you through 8 test cases
+  6. Record PASS/FAIL results
+
+================================================================================
+OPTION B: MANUAL TEST (IF AUTOMATED DOESN'T WORK)
+================================================================================
+
+Follow detailed instructions in:
+  RUNTIME_TEST_MANUAL.md
+
+Manual steps:
+  1. Open 4 terminal windows
+  2. Terminal #1: python proxy_server.py
+  3. Terminal #2: Godot server (see RUNTIME_TEST_MANUAL.md)
+  4. Terminal #3: Godot client (follow UI steps)
+  5. Terminal #4: Godot client (follow UI steps)
+  6. Record test results
+
+================================================================================
+8 TEST CASES
+================================================================================
+
+TEST 1: Room Creation & Joining
+  - Client 1 creates room → receives 6-digit code
+  - Client 2 joins using that code
+  EXPECTED: PASS ✓
+
+TEST 2: Both in Match
+  - Click "START MATCH" on both
+  - Both players visible on arena
+  EXPECTED: PASS ✓
+
+TEST 3: Movement Sync
+  - Client 1 moves with WASD
+  - Client 2 observes smooth movement
+  EXPECTED: PASS ✓
+
+TEST 4: Rotation Sync
+  - Client 1 rotates with mouse
+  - Client 2 observes smooth head rotation
+  EXPECTED: PASS ✓
+
+TEST 5: Shooting & Damage
+  - Client 1 shoots at Client 2
+  - Damage received (health decreases)
+  EXPECTED: PASS ✓
+
+TEST 6: Death & Respawn
+  - Continue shooting until death
+  - Observe respawn after 3-5 seconds
+  EXPECTED: PASS ✓
+
+TEST 7: Scores & Statistics
+  - Press TAB for scoreboard
+  - Verify kill counts match
+  EXPECTED: PASS ✓
+
+TEST 8: Logs (No Errors)
+  - Check all 4 terminals for errors
+  - Verify smooth message routing
+  EXPECTED: PASS ✓
+
+================================================================================
+WHAT TO DO AFTER TEST
+================================================================================
+
+IF ALL 8 TESTS PASS:
+  ✓ Multiplayer is PRODUCTION READY
+  ✓ Can proceed to Render.com deployment
+  ✓ Can build Android APK with public server
+  ✓ Can deploy to real Android devices
+
+IF ANY TEST FAILS:
+  → Check error messages in terminals
+  → Review RUNTIME_TEST_MANUAL.md troubleshooting
+  → Provide error details for debugging
+
+================================================================================
+TERMINAL QUICK REFERENCE
+================================================================================
+
+Proxy Server Output Should Show:
+  [PROXY] Ready!
+  [PROXY] Port: 10000
+  [PROXY] Registry: /registry/*
+
+Godot Server Output Should Show:
+  [GameRoot] CLOUD ARENA - DEDICATED SERVER MODE
+  [GameRoot] Player joined: PlayerName
+
+Godot Client Should Show:
+  - Main menu
+  - Room creation/joining UI
+  - Arena with other player
+  - Movement/combat
+
+================================================================================
+IF SOMETHING DOESN'T WORK
+================================================================================
+
+Godot clients won't start:
+  → Check Godot_v4.7-stable_win64.exe folder exists
+  → Try running Godot manually from that folder
+  → Check Windows firewall settings
+
+Clients can't connect:
+  → Verify proxy is running (check Terminal #1)
+  → Verify server is running (check Terminal #2)
+  → Try restarting all terminals
+
+Movement/shooting not syncing:
+  → Check server output for errors
+  → Verify snapshots are being broadcast
+  → Look for "connection refused" errors
+
+================================================================================
+FILES AVAILABLE
+================================================================================
+
+RUN_MULTIPLAYER_TEST.ps1      → Automated test launcher
+RUNTIME_TEST_MANUAL.md         → Manual step-by-step guide
+MULTIPLAYER_TEST_STATUS.md     → Detailed status & troubleshooting
+TWO_CLIENT_RUNTIME_TEST_REPORT → Technical background info
+MULTIPLAYER_VERIFICATION_FINDINGS → Code inspection results
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. Run test: .\RUN_MULTIPLAYER_TEST.ps1
+2. Report results: How many tests passed (out of 8)
+3. After PASS: Deploy to Render.com and Android
+
+Expected: 8/8 tests pass (90% confidence based on code inspection)
+
+================================================================================
