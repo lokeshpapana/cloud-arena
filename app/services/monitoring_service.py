@@ -29,15 +29,14 @@ class MonitoringService:
 
     @classmethod
     async def register_subscriber(cls, websocket: WebSocket):
-        """Registers a new WebSocket subscriber and sends initial state snapshot."""
+        """Registers a subscriber without racing the client's first command.
+
+        The previous implementation pushed the event backlog immediately,
+        which made a client's first ping receive an unrelated event. Clients
+        can obtain the backlog through ``/api/monitor/events`` and live events
+        continue to stream through this socket.
+        """
         cls._subscribers.add(websocket)
-        # Send recent event backlog
-        backlog = list(cls._recent_events[-20:])
-        for event in backlog:
-            try:
-                await websocket.send_text(json.dumps(event))
-            except Exception:
-                pass
 
     @classmethod
     def remove_subscriber(cls, websocket: WebSocket):

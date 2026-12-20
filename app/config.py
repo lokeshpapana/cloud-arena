@@ -3,9 +3,10 @@ from pathlib import Path
 from typing import Dict, Any
 
 # Base Directory Resolution
-# Supports ~/CloudArena/data on Linux/Fedora as requested in the specification,
-# with seamless cross-platform fallback to local ./data if ~/CloudArena is not writable.
-CLOUDARENA_HOME = Path(os.environ.get("CLOUDARENA_HOME", Path.home() / "CloudArena"))
+# Keep runtime state beside the checkout by default so development, tests, and
+# containers behave consistently. Set CLOUDARENA_HOME to move it elsewhere.
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+CLOUDARENA_HOME = Path(os.environ.get("CLOUDARENA_HOME", PROJECT_ROOT))
 
 # Primary data directories
 DATA_DIR = CLOUDARENA_HOME / "data"
@@ -20,7 +21,6 @@ try:
     for d in [DATA_DIR, UPLOADS_DIR, SHARED_DIR, TEMP_DIR, RESULTS_DIR]:
         d.mkdir(parents=True, exist_ok=True)
 except Exception:
-    PROJECT_ROOT = Path(__file__).resolve().parent.parent
     DATA_DIR = PROJECT_ROOT / "data"
     UPLOADS_DIR = DATA_DIR / "uploads"
     SHARED_DIR = DATA_DIR / "shared"
